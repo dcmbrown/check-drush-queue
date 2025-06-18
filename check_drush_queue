@@ -141,23 +141,23 @@ TOTAL_NOT_SUPPORTED="$( echo "$DRUSH_QUEUE_STATS" | grep -A1 "TOTAL_NOT_SUPPORTE
 
 # ensure output has been correctly filtered
 [[ ${NUMBER_OF_ITEMS} =~ $numrex ]] || [[ ${TOTAL_PROCESSING} =~ $numrex ]] || [[ ${TOTAL_SUCCEEDED} =~ $numrex ]] || [[ ${TOTAL_FAILED} =~ $numrex ]] || [[ ${TOTAL_NOT_SUPPORTED} =~ $numrex ]] || {
-	RESPONSE="${RESPONSE} UNKNOWN - Queue Items: $NUMBER_OF_ITEMS | ${TOTAL_PROCESSING};;; ${TOTAL_SUCCEEDED};;; ${TOTAL_FAILED};;; ${TOTAL_NOT_SUPPORTED};;;"
-	echo "${RESPONSE}"
-	exit $STATE_UNKNOWN
+        RESPONSE="${RESPONSE} UNKNOWN - Queue Items: $NUMBER_OF_ITEMS | queue=${NUMBER_OF_ITEMS};${WARN_VALUE};${CRIT_VALUE};"
+        echo "${RESPONSE}"
+        exit $STATE_UNKNOWN
 }
 
 if [[ ${NUMBER_OF_ITEMS} -ge ${CRIT_VALUE} ]]; then
-	RESPONSE="${RESPONSE} CRITICAL - Queue Items: $NUMBER_OF_ITEMS | ${TOTAL_PROCESSING};;; ${TOTAL_SUCCEEDED};;; ${TOTAL_FAILED};;; ${TOTAL_NOT_SUPPORTED};;;"
-	echo "${RESPONSE}"
-	exit $STATE_CRITICAL
+        RESPONSE="${RESPONSE} CRITICAL - Queue Items: $NUMBER_OF_ITEMS | queue=${NUMBER_OF_ITEMS};${WARN_VALUE};${CRIT_VALUE};"
+        echo "${RESPONSE}"
+        exit $STATE_CRITICAL
 
 elif [[ ${NUMBER_OF_ITEMS} -ge ${WARN_VALUE} ]] && [[ ${NUMBER_OF_ITEMS} -lt ${CRIT_VALUE} ]]; then
-	RESPONSE="${RESPONSE} WARNING - Queue Items: $NUMBER_OF_ITEMS | ${TOTAL_PROCESSING};;; ${TOTAL_SUCCEEDED};;; ${TOTAL_FAILED};;; ${TOTAL_NOT_SUPPORTED};;;"
-	echo "${RESPONSE}"
-	exit $STATE_WARNING
+        RESPONSE="${RESPONSE} WARNING - Queue Items: $NUMBER_OF_ITEMS | queue=${NUMBER_OF_ITEMS};${WARN_VALUE};${CRIT_VALUE};"
+        echo "${RESPONSE}"
+        exit $STATE_WARNING
 
 else
-	RESPONSE="${RESPONSE} OK - Queue Items: $NUMBER_OF_ITEMS | ${TOTAL_PROCESSING};;; ${TOTAL_SUCCEEDED};;; ${TOTAL_FAILED};;; ${TOTAL_NOT_SUPPORTED};;;"
-	echo "${RESPONSE}"
-	exit $STATE_OK
+        RESPONSE="${RESPONSE} OK - Queue Items: $NUMBER_OF_ITEMS | queue=${NUMBER_OF_ITEMS};${WARN_VALUE};${CRIT_VALUE};"
+        echo "${RESPONSE}"
+        exit $STATE_OK
 fi
