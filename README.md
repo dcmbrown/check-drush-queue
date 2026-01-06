@@ -1,6 +1,7 @@
 ## Drush Queue Checker ##
 
-This is a Nagios Plugin script meant for monitoring a drush queue meant for invalidating data.  This was originally written due to the constant breakage of the purge module in Drupal and the ever accumulating queue that may go unnoticed for hours to weeks depending on site maintenance schedules.
+This is a Nagios Plugin script meant for monitoring a drush queue meant for invalidating data.  This was originally written due to the constant breakage of the purge module in Drupal and the ever accumulating queue that may go unnoticed for hours to weeks depending on site maintenance schedules. Note this requires the use of the Drupal [purge module](https://www.drupal.org/project/purge) in order to work but should not be reliant on any types of purge implementors (eg. [Generic HTTP Purge](https://www.drupal.org/project/purge_purger_http), [Varnish Purger](https://www.drupal.org/project/varnish_purge), etc) in order for monitoring to work.
+
 
 This script covers the use of site and server integrated drush command and does not include any usage of  
 
@@ -31,6 +32,7 @@ example:
 ```
 command[check_drush_queue]=/usr/lib64/nagios/plugins/check_drush_queue -p /var/www/example.com/current/ -d vendor/bin/drush -w 1000 -c 3000
 ```
+
 
 #### Using NCPA ####
 
